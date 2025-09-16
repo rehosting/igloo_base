@@ -1,0 +1,10 @@
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 45d1c3e630f7..a11d4eafdb60 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -195,3 +195,5 @@ obj-$(CONFIG_CDX_BUS)		+= cdx/
+ obj-$(CONFIG_DPLL)		+= dpll/
+ 
+ obj-$(CONFIG_S390)		+= s390/
++# Added
++obj-y += igloobase/

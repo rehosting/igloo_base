@@ -1,0 +1,25 @@
+diff --git a/fs/exec.c b/fs/exec.c
+index 98cb7ba9983c..b77ab560fbfb 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -68,6 +68,7 @@
+ #include <linux/user_events.h>
+ #include <linux/rseq.h>
+ #include <linux/ksm.h>
++#include <igloo.h>
+ 
+ #include <linux/uaccess.h>
+ #include <asm/mmu_context.h>
+@@ -1432,6 +1433,12 @@ void setup_new_exec(struct linux_binprm * bprm)
+ 	 * some architectures like powerpc
+ 	 */
+ 	me->mm->task_size = TASK_SIZE;
++	//Begin for igloo: if we moved the stack, we have to move mmap
++	#ifdef CONFIG_IGLOO
++	if(igloo_task_size)
++        current->mm->task_size = igloo_task_size;
++	#endif
++    //End for igloo
+ 	up_write(&me->signal->exec_update_lock);
+ 	mutex_unlock(&me->signal->cred_guard_mutex);
+ }

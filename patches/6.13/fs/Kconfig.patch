@@ -1,0 +1,12 @@
+diff --git a/fs/Kconfig b/fs/Kconfig
+index 64d420e3c475..d6d35ff82935 100644
+--- a/fs/Kconfig
++++ b/fs/Kconfig
+@@ -425,6 +425,7 @@ endif # NETWORK_FILESYSTEMS
+ source "fs/nls/Kconfig"
+ source "fs/dlm/Kconfig"
+ source "fs/unicode/Kconfig"
++source "fs/hyperfs/Kconfig"
+ 
+ config IO_WQ
+ 	bool

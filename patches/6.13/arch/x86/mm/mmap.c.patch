@@ -1,0 +1,30 @@
+diff --git a/arch/x86/mm/mmap.c b/arch/x86/mm/mmap.c
+index b8a6ffffb451..2876920b0b7d 100644
+--- a/arch/x86/mm/mmap.c
++++ b/arch/x86/mm/mmap.c
+@@ -21,6 +21,7 @@
+ #include <linux/elf-randomize.h>
+ #include <asm/elf.h>
+ #include <asm/io.h>
++#include <igloo.h>
+ 
+ #include "physaddr.h"
+ 
+@@ -102,7 +103,16 @@ static unsigned long mmap_base(unsigned long rnd, unsigned long task_size,
+ 	else if (gap > gap_max)
+ 		gap = gap_max;
+ 
+-	return PAGE_ALIGN(task_size - gap - rnd);
++	//Begin for igloo: if we moved the stack, we have to move mmap
++	#ifdef CONFIG_IGLOO
++	if(igloo_task_size) {
++		return PAGE_ALIGN(igloo_task_size - gap - rnd);
++	} else 
++	#endif
++	{
++		return PAGE_ALIGN(TASK_SIZE - gap - rnd);
++	}
++	//End for igloo
+ }
+ 
+ static unsigned long mmap_legacy_base(unsigned long rnd,

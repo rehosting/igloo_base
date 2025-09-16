@@ -1,0 +1,48 @@
+diff --git a/mm/util.c b/mm/util.c
+index 60aa40f612b8..afd533a654a3 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -23,6 +23,7 @@
+ #include <linux/processor.h>
+ #include <linux/sizes.h>
+ #include <linux/compat.h>
++#include <igloo.h>
+ 
+ #include <linux/uaccess.h>
+ 
+@@ -437,7 +438,16 @@ static unsigned long mmap_base(unsigned long rnd, struct rlimit *rlim_stack)
+ 	 * task. mmap_base starts directly below the stack and grows
+ 	 * downwards.
+ 	 */
+-	return PAGE_ALIGN_DOWN(mmap_upper_limit(rlim_stack) - rnd);
++	#ifdef CONFIG_IGLOO
++	//Begin for igloo: if we moved the stack, we have to move mmap
++	if(igloo_task_size) {
++		return PAGE_ALIGN_DOWN(igloo_task_size - rnd);
++	} else 
++	#endif	
++	{
++		return PAGE_ALIGN_DOWN(mmap_upper_limit(rlim_stack) - rnd);
++	}
++	//End for igloo
+ #else
+ 	unsigned long gap = rlim_stack->rlim_cur;
+ 	unsigned long pad = stack_guard_gap;
+@@ -455,7 +465,16 @@ static unsigned long mmap_base(unsigned long rnd, struct rlimit *rlim_stack)
+ 	else if (gap > MAX_GAP)
+ 		gap = MAX_GAP;
+ 
+-	return PAGE_ALIGN(STACK_TOP - gap - rnd);
++	//Begin for igloo: if we moved the stack, we have to move mmap
++	#ifdef CONFIG_IGLOO
++	if(igloo_task_size) {
++		return PAGE_ALIGN(igloo_task_size - gap - rnd);
++	} else 
++	#endif
++	{
++		return PAGE_ALIGN(STACK_TOP - gap - rnd);
++	}
++	//End for igloo
+ #endif
+ }
+ 

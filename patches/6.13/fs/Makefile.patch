@@ -1,0 +1,9 @@
+diff --git a/fs/Makefile b/fs/Makefile
+index 15df0a923d3a..b3a0142a0d68 100644
+--- a/fs/Makefile
++++ b/fs/Makefile
+@@ -129,3 +129,4 @@ obj-$(CONFIG_EROFS_FS)		+= erofs/
+ obj-$(CONFIG_VBOXSF_FS)		+= vboxsf/
+ obj-$(CONFIG_ZONEFS_FS)		+= zonefs/
+ obj-$(CONFIG_BPF_LSM)		+= bpf_fs_kfuncs.o
++obj-$(CONFIG_HYPERFS_FS)    += hyperfs/

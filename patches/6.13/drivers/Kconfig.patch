@@ -1,0 +1,11 @@
+diff --git a/drivers/Kconfig b/drivers/Kconfig
+index 7bdad836fc62..f08fe9f62754 100644
+--- a/drivers/Kconfig
++++ b/drivers/Kconfig
+@@ -245,4 +245,6 @@ source "drivers/cdx/Kconfig"
+ 
+ source "drivers/dpll/Kconfig"
+ 
++source "drivers/igloobase/Kconfig"
++
+ endmenu
